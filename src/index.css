@@ -1,1 +1,149 @@
 @import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f1f4ee;
+  --color-card: #fbfcfa;
+  --color-ink: #182420;
+  --color-fog: #61716a;
+  --color-line: #dde4d9;
+  --color-linedark: #cbd5c8;
+
+  --color-pine-50: #eef4ef;
+  --color-pine-100: #e2ede6;
+  --color-pine-200: #c3dacd;
+  --color-pine-300: #9cc3b2;
+  --color-pine-400: #5e9a82;
+  --color-pine-500: #2f7d5f;
+  --color-pine-600: #1e6a50;
+  --color-pine-700: #175641;
+  --color-pine-800: #123f30;
+  --color-pine-900: #0c241b;
+  --color-pine-950: #071811;
+
+  --color-steel-100: #e7edf2;
+  --color-steel-200: #d3dee7;
+  --color-steel-300: #a9bccb;
+  --color-steel-400: #8ba1b3;
+  --color-steel-500: #6d8499;
+  --color-steel-600: #56707f;
+  --color-steel-700: #46617a;
+
+  --color-ember-100: #f7ecd2;
+  --color-ember-200: #f0dda9;
+  --color-ember-300: #ecc777;
+  --color-ember-400: #e5b44e;
+  --color-ember-500: #dfa32b;
+  --color-ember-600: #c98a12;
+  --color-ember-700: #a06c0a;
+
+  --color-rust-500: #c05240;
+  --color-rust-600: #a8402f;
+  --color-rust-700: #8c3325;
+
+  --shadow-lift: 0 1px 2px rgba(12, 36, 27, 0.05), 0 10px 30px -14px rgba(12, 36, 27, 0.18);
+  --shadow-pop: 0 2px 6px rgba(12, 36, 27, 0.08), 0 22px 50px -18px rgba(12, 36, 27, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(850px 460px at 88% -8%, rgba(223, 163, 43, 0.09), transparent 62%),
+    radial-gradient(1000px 620px at -12% 16%, rgba(23, 86, 65, 0.1), transparent 58%),
+    linear-gradient(to right, rgba(24, 36, 32, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 36, 32, 0.032) 1px, transparent 1px);
+  background-attachment: fixed;
+  background-size: auto, auto, 34px 34px, 34px 34px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(23, 86, 65, 0.2);
+}
+
+input[type="date"] {
+  color-scheme: light;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-pine-500);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- micro animations ---------- */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.toast-in { animation: toastIn 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.15) both; }
+
+@keyframes growY { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.bar-grow { animation: growY 0.85s cubic-bezier(0.22, 0.9, 0.3, 1) both; transform-origin: bottom; }
+
+@keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.width-grow { animation: growX 1s cubic-bezier(0.22, 0.9, 0.3, 1) both; transform-origin: left; }
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+.pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.07) rotate(-2.5deg); }
+  62% { transform: scale(0.96) rotate(2deg); }
+}
+.flicker { animation: flicker 2.8s ease-in-out infinite; transform-origin: 50% 88%; }
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-slide { animation: fadeSlide 0.35s ease both; }
+
+/* ---------- checkbox tick draw ---------- */
+.check-path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  transition: stroke-dashoffset 0.32s cubic-bezier(0.3, 0.9, 0.3, 1) 0.04s;
+}
+.is-checked .check-path { stroke-dashoffset: 0; }
+
+/* ---------- thin scrollbars ---------- */
+.thin-scroll::-webkit-scrollbar { width: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: var(--color-linedark); border-radius: 999px; }
+.thin-scroll::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
